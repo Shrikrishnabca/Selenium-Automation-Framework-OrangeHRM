@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=65.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orangehrm-automation-framework"
+version = "1.0.0"
+description = "Selenium Pytest Automation Framework for OrangeHRM"
+authors = [
+    { name = "Shri Krishan" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    "selenium>=4.20.0",
+    "pytest>=8.0.0",
+    "pytest-html>=4.1.1",
+    "webdriver-manager>=4.0.1",
+    "allure-pytest>=2.13.5",
+    "openpyxl>=3.1.2",
+    "pytest-xdist>=3.5.0",
+    "python-dotenv>=1.0.1"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["Tests"]
+
+python_files = [
+    "test_*.py"
+]
+
+python_classes = [
+    "Test*"
+]
+
+python_functions = [
+    "test_*"
+]
+
+addopts = """
+-v
+-s
+--tb=short
+--html=Reports/report.html
+--self-contained-html
+"""
+
+markers = [
+    "smoke: Smoke test suite",
+    "sanity: Sanity test suite",
+    "regression: Regression test suite",
+    "login: Login related tests",
+    "pim: PIM module tests",
+    "admin: Admin module tests"
+]
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "venv/*",
+    "Reports/*",
+    "Screenshots/*"
+]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I"
+]
